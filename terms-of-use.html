@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conditions d'utilisation — pHantier</title>
+  <style>
+    :root {
+      --blue: #1565C0;
+      --blue-light: #1976D2;
+      --blue-pale: #E3F2FD;
+      --text: #1A1A2E;
+      --muted: #546E7A;
+      --border: #BBDEFB;
+      --bg: #F8FAFF;
+      --white: #FFFFFF;
+      --warn-bg: #FFF8E1;
+      --warn-border: #F9A825;
+      --warn-text: #E65100;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    header {
+      background: var(--blue);
+      color: var(--white);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      background: var(--white);
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    header .subtitle {
+      font-size: 15px;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .lang-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px 24px 0;
+    }
+
+    .lang-toggle a {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      color: var(--blue);
+      background: var(--white);
+      transition: all 0.2s;
+    }
+
+    .lang-toggle a.active,
+    .lang-toggle a:hover {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+    }
+
+    .warn-box p {
+      color: var(--warn-text);
+      font-weight: 600;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .section {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section h2 .icon {
+      font-size: 22px;
+    }
+
+    .section h3 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 24px 0 8px;
+    }
+
+    .section h3:first-of-type {
+      margin-top: 0;
+    }
+
+    .section p {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section ol {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .section ol li {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 2px dashed var(--border);
+      margin: 24px 0;
+    }
+
+    .ref-box {
+      background: var(--blue-pale);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--blue);
+    }
+
+    .ref-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .lang-section {
+      display: none;
+    }
+
+    .lang-section.active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 22px;
+      }
+
+      .section {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64">
+      <rect x="8" y="12" width="48" height="40" rx="7" fill="#1565C0"/>
+      <text x="32" y="39" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="24" font-weight="800" fill="white">pH</text>
+    </svg>
+  </div>
+  <h1>pHantier</h1>
+  <p class="subtitle">Conditions d'utilisation &nbsp;·&nbsp; Terms of Use</p>
+</header>
+
+<div class="lang-toggle">
+  <a href="#" class="active" onclick="setLang('fr', this); return false;">Francais</a>
+  <a href="#" onclick="setLang('en', this); return false;">English</a>
+</div>
+
+<div class="container">
+
+  <!-- FRENCH -->
+  <div id="lang-fr" class="lang-section active">
+
+    <div class="warn-box">
+      <p>Les valeurs de pH fournies par l'application sont indicatives uniquement. pHantier ne remplace pas un appareil de mesure certifie ni un avis professionnel.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📄</span>Acceptation des conditions</h2>
+      <p>En telechargеant, installant ou utilisant pHantier, vous acceptez les presentes conditions d'utilisation dans leur integralite. Si vous n'acceptez pas ces conditions, n'utilisez pas l'application.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📱</span>Description de l'application</h2>
+      <p>pHantier est une application iOS permettant de mesurer le pH de l'eau sur des chantiers de construction a l'aide de bandelettes de test pH standard. Elle est destinee aux professionnels du batiment et des travaux publics en Suisse et dans les pays francophones.</p>
+      <p>L'application est compatible avec les bandelettes de test pH universelles standard disponibles dans le commerce.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">⚠️</span>Limites et avertissements</h2>
+      <h3>Valeurs indicatives uniquement</h3>
+      <p>Les valeurs de pH generees par pHantier sont <strong>indicatives uniquement</strong>. La precision de la mesure depend de la qualite des bandelettes utilisees, des conditions d'eclairage lors de la photo, et de la calibration de l'appareil photo de votre iPhone.</p>
+      <hr class="divider" />
+      <h3>Pas un appareil certifie</h3>
+      <p>pHantier n'est pas un instrument de mesure certifie ou homologue. Il ne constitue pas un equipement de laboratoire ni un appareil de controle de conformite officiel. Les mesures obtenues via l'application ne peuvent pas etre utilisees comme preuves officielles de conformite reglementaire.</p>
+      <hr class="divider" />
+      <h3>Ne remplace pas un avis professionnel</h3>
+      <p>pHantier ne remplace pas l'intervention d'un chimiste, d'un ingenieur ou d'un laboratoire d'analyse agrees. Pour toute decision technique ou reglementaire importante concernant la qualite de l'eau, consultez un professionnel qualifie.</p>
+      <hr class="divider" />
+      <h3>References reglementaires</h3>
+      <p>Les references aux normes suisses (OEaux, SIA 431) et aux valeurs seuils affichees dans l'application sont fournies a titre informatif uniquement et peuvent ne pas etre a jour. Verifiez toujours aupres des autorites competentes.</p>
+      <div class="ref-box">
+        <strong>References citees dans l'application</strong>
+        OEaux — Ordonnance sur la protection des eaux (RS 814.201) &nbsp;·&nbsp;
+        SIA 431 — Travaux de construction : eaux usees de chantier
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🚫</span>Responsabilite</h2>
+      <p>Dans les limites autorisees par la loi applicable :</p>
+      <ol>
+        <li>pHantier est fourni "tel quel", sans garantie d'exactitude ou d'adequation a un usage particulier.</li>
+        <li>Le developpeur de pHantier ne saurait etre tenu responsable de dommages directs, indirects, ou accessoires resultant de l'utilisation ou de l'impossibilite d'utiliser l'application.</li>
+        <li>Le developpeur decline toute responsabilite pour les decisions prises sur la base des mesures fournies par l'application.</li>
+        <li>L'utilisateur est seul responsable du respect des reglementations locales applicables a son chantier.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🔧</span>Utilisation autorisee</h2>
+      <p>Vous vous engagez a utiliser pHantier uniquement a des fins professionnelles ou personnelles licites. Il est interdit de :</p>
+      <ol>
+        <li>Utiliser l'application a des fins medicales ou de diagnostic de sante humaine.</li>
+        <li>Presenter des mesures issues de l'application comme des resultats d'analyse officiels ou certifies.</li>
+        <li>Modifier, decompiler ou tenter d'extraire le code source de l'application.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🌍</span>Droit applicable</h2>
+      <p>Les presentes conditions sont regies par le droit suisse. En cas de litige, les tribunaux competents sont ceux du domicile du developpeur en Suisse.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📧</span>Contact</h2>
+      <p>Pour toute question relative aux presentes conditions : <strong>phantier.app@gmail.com</strong></p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📅</span>Mises a jour</h2>
+      <p>Ces conditions peuvent etre mises a jour. La version en vigueur est toujours disponible sur cette page.</p>
+      <p><strong>Derniere mise a jour :</strong> Mars 2026</p>
+    </div>
+
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="lang-en" class="lang-section">
+
+    <div class="warn-box">
+      <p>pH values provided by the app are indicative only. pHantier does not replace a certified measuring device or professional advice.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📄</span>Acceptance of Terms</h2>
+      <p>By downloading, installing, or using pHantier, you agree to these terms of use in their entirety. If you do not agree to these terms, do not use the app.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📱</span>App Description</h2>
+      <p>pHantier is an iOS application for measuring water pH on construction sites using standard pH test strips. It is intended for construction and civil engineering professionals in Switzerland and French-speaking countries.</p>
+      <p>The app is compatible with standard universal pH test strips available commercially.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">⚠️</span>Limitations and Disclaimers</h2>
+      <h3>Indicative values only</h3>
+      <p>pH values generated by pHantier are <strong>indicative only</strong>. Measurement accuracy depends on the quality of the test strips used, lighting conditions during the photo, and the camera calibration of your iPhone.</p>
+      <hr class="divider" />
+      <h3>Not a certified device</h3>
+      <p>pHantier is not a certified or approved measuring instrument. It does not constitute laboratory equipment or an official compliance testing device. Measurements obtained via the app may not be used as official evidence of regulatory compliance.</p>
+      <hr class="divider" />
+      <h3>Does not replace professional advice</h3>
+      <p>pHantier does not replace the intervention of a qualified chemist, engineer, or accredited analysis laboratory. For any significant technical or regulatory decision regarding water quality, consult a qualified professional.</p>
+      <hr class="divider" />
+      <h3>Regulatory references</h3>
+      <p>References to Swiss standards (OEaux, SIA 431) and threshold values displayed in the app are provided for informational purposes only and may not be current. Always verify with the competent authorities.</p>
+      <div class="ref-box">
+        <strong>References cited in the app</strong>
+        OEaux — Swiss Water Protection Ordinance (SR 814.201) &nbsp;·&nbsp;
+        SIA 431 — Construction works: site wastewater
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🚫</span>Liability</h2>
+      <p>To the extent permitted by applicable law:</p>
+      <ol>
+        <li>pHantier is provided "as is", without warranty of accuracy or fitness for a particular purpose.</li>
+        <li>The developer of pHantier shall not be liable for any direct, indirect, or incidental damages resulting from the use of or inability to use the app.</li>
+        <li>The developer disclaims all liability for decisions made based on measurements provided by the app.</li>
+        <li>The user is solely responsible for compliance with local regulations applicable to their construction site.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🔧</span>Permitted Use</h2>
+      <p>You agree to use pHantier only for lawful professional or personal purposes. It is prohibited to:</p>
+      <ol>
+        <li>Use the app for medical purposes or human health diagnosis.</li>
+        <li>Present measurements from the app as official or certified analysis results.</li>
+        <li>Modify, decompile, or attempt to extract the source code of the app.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🌍</span>Governing Law</h2>
+      <p>These terms are governed by Swiss law. In the event of a dispute, the competent courts are those of the developer's place of domicile in Switzerland.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📧</span>Contact</h2>
+      <p>For any question regarding these terms: <strong>phantier.app@gmail.com</strong></p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📅</span>Updates</h2>
+      <p>These terms may be updated. The version in force is always available on this page.</p>
+      <p><strong>Last updated:</strong> March 2026</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>pHantier &nbsp;·&nbsp; <a href="mailto:phantier.app@gmail.com">phantier.app@gmail.com</a></p>
+  <p style="margin-top:6px;">
+    <a href="privacy-policy.html">Confidentialite</a> &nbsp;·&nbsp;
+    <a href="terms-of-use.html">Conditions d'utilisation</a> &nbsp;·&nbsp;
+    <a href="support.html">Support</a>
+  </p>
+  <p style="margin-top:10px;">Derniere mise a jour / Last updated: Mars 2026</p>
+</footer>
+
+<script>
+  function setLang(lang, el) {
+    document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.lang-toggle a').forEach(a => a.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('active');
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politique de confidentialité — pHantier</title>
+  <style>
+    :root {
+      --blue: #1565C0;
+      --blue-light: #1976D2;
+      --blue-pale: #E3F2FD;
+      --text: #1A1A2E;
+      --muted: #546E7A;
+      --border: #BBDEFB;
+      --bg: #F8FAFF;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    header {
+      background: var(--blue);
+      color: var(--white);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      background: var(--white);
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .logo-mark svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    header .subtitle {
+      font-size: 15px;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+
+    .lang-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px 24px 0;
+    }
+
+    .lang-toggle a {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      color: var(--blue);
+      background: var(--white);
+      transition: all 0.2s;
+    }
+
+    .lang-toggle a.active,
+    .lang-toggle a:hover {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .highlight-box {
+      background: var(--blue-pale);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+    }
+
+    .highlight-box p {
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .section {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section h2 .icon {
+      font-size: 22px;
+    }
+
+    .section h3 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin: 24px 0 8px;
+    }
+
+    .section h3:first-of-type {
+      margin-top: 0;
+    }
+
+    .section p {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul.check {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    ul.check li {
+      font-size: 15px;
+      color: var(--text);
+      padding: 6px 0 6px 28px;
+      position: relative;
+    }
+
+    ul.check li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #2E7D32;
+      font-weight: 700;
+    }
+
+    ul.check li.no::before {
+      content: "✗";
+      color: #C62828;
+    }
+
+    .divider {
+      border: none;
+      border-top: 2px dashed var(--border);
+      margin: 24px 0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      background: var(--blue-pale);
+      color: var(--blue);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lang-section {
+      display: none;
+    }
+
+    .lang-section.active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 22px;
+      }
+
+      .section {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="6" width="28" height="24" rx="4" fill="#1565C0"/>
+      <text x="18" y="23" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="white">pH</text>
+    </svg>
+  </div>
+  <h1>pHantier</h1>
+  <p class="subtitle">Politique de confidentialité &nbsp;·&nbsp; Privacy Policy</p>
+</header>
+
+<div class="lang-toggle">
+  <a href="#" class="active" onclick="setLang('fr', this); return false;">Francais</a>
+  <a href="#" onclick="setLang('en', this); return false;">English</a>
+</div>
+
+<div class="container">
+
+  <!-- FRENCH -->
+  <div id="lang-fr" class="lang-section active">
+
+    <div class="highlight-box">
+      <p>pHantier ne collecte aucune donnee personnelle. Toutes vos donnees restent sur votre appareil.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🔒</span>Resume</h2>
+      <ul class="check">
+        <li>Aucune donnee personnelle collectee</li>
+        <li>Aucun suivi, aucune analytique</li>
+        <li>Aucune publicite</li>
+        <li>Aucun compte requis</li>
+        <li>Toutes les donnees stockees localement sur l'appareil</li>
+        <li>Les photos sont stockees localement uniquement</li>
+        <li>Aucune transmission de donnee vers un serveur</li>
+        <li class="no">Aucun acces internet requis par l'application</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📱</span>Donnees et stockage</h2>
+      <h3>Ce que l'application stocke</h3>
+      <p>pHantier stocke uniquement les donnees que vous saisissez ou generez : mesures de pH, photos associees aux mesures, notes et remarques que vous ajoutez, et l'historique de vos mesures. Toutes ces donnees sont conservees exclusivement sur votre appareil iOS.</p>
+      <hr class="divider" />
+      <h3>Photos</h3>
+      <p>Les photos que vous prenez dans l'application sont utilisees uniquement pour l'analyse de pH. Elles sont stockees dans le stockage local de l'application sur votre appareil. Elles ne sont ni envoyees sur internet, ni partagees avec des tiers, ni accessibles depuis nos serveurs — car nous n'avons pas de serveurs.</p>
+      <hr class="divider" />
+      <h3>Aucune transmission</h3>
+      <p>Aucune information n'est transmise a un serveur externe, un service analytique ou un tiers quelconque. L'application fonctionne entierement hors ligne.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📍</span>Localisation et capteurs</h2>
+      <p>pHantier n'accede pas a votre localisation GPS. L'application utilise l'appareil photo uniquement lorsque vous initiez une mesure, et cet acces se termine immediatement apres la capture.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">👤</span>Aucun compte, aucun profil</h2>
+      <p>pHantier ne necessite aucune creation de compte, aucune connexion, aucune adresse email. Il n'existe pas de profil utilisateur associe a votre usage de l'application.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🍪</span>Cookies et traceurs</h2>
+      <p>L'application ne contient aucun cookie, aucun traceur publicitaire, aucun SDK analytique tiers (pas de Firebase Analytics, Mixpanel, Amplitude, Facebook SDK, etc.).</p>
+      <div class="badge-row">
+        <span class="badge">Zero cookie</span>
+        <span class="badge">Zero tracker</span>
+        <span class="badge">Zero pub</span>
+        <span class="badge">Zero SDK tiers</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📋</span>Partage des donnees</h2>
+      <p>Nous ne vendons pas vos donnees. Nous ne partageons pas vos donnees. Nous n'avons acces a aucune de vos donnees, car elles ne quittent jamais votre appareil.</p>
+      <p>Si vous choisissez d'exporter vos mesures (par exemple via la fonction de partage iOS), vous etes seul responsable de la destination de ces donnees.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">⚖️</span>Vos droits (RGPD)</h2>
+      <p>Dans la mesure ou nous ne collectons aucune donnee personnelle, les droits d'acces, de rectification et d'effacement prevus par le RGPD s'exercent directement sur votre appareil : supprimez l'application pour effacer toutes les donnees.</p>
+      <p>Pour toute question, contactez-nous a <strong>phantier.app@gmail.com</strong>.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📅</span>Mise a jour de cette politique</h2>
+      <p>Toute modification de cette politique sera refletee dans l'application. La date de derniere mise a jour figure en bas de cette page.</p>
+      <p><strong>Derniere mise a jour :</strong> Mars 2026</p>
+    </div>
+
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="lang-en" class="lang-section">
+
+    <div class="highlight-box">
+      <p>pHantier collects no personal data. All your data stays on your device.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🔒</span>Summary</h2>
+      <ul class="check">
+        <li>No personal data collected</li>
+        <li>No tracking, no analytics</li>
+        <li>No advertisements</li>
+        <li>No account required</li>
+        <li>All data stored locally on your device</li>
+        <li>Photos are stored locally only</li>
+        <li>No data transmitted to any server</li>
+        <li class="no">No internet access required by the app</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📱</span>Data and Storage</h2>
+      <h3>What the app stores</h3>
+      <p>pHantier stores only data you enter or generate: pH measurements, photos associated with measurements, notes and remarks you add, and your measurement history. All this data is stored exclusively on your iOS device.</p>
+      <hr class="divider" />
+      <h3>Photos</h3>
+      <p>Photos you take in the app are used solely for pH analysis. They are stored in the app's local storage on your device. They are not sent over the internet, not shared with third parties, and not accessible from our servers — because we have no servers.</p>
+      <hr class="divider" />
+      <h3>No transmission</h3>
+      <p>No information is transmitted to any external server, analytics service, or third party. The app works entirely offline.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📍</span>Location and Sensors</h2>
+      <p>pHantier does not access your GPS location. The app uses the camera only when you initiate a measurement, and this access ends immediately after capture.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">👤</span>No Account, No Profile</h2>
+      <p>pHantier requires no account creation, no login, and no email address. There is no user profile associated with your use of the app.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">🍪</span>Cookies and Trackers</h2>
+      <p>The app contains no cookies, no advertising trackers, and no third-party analytics SDKs (no Firebase Analytics, Mixpanel, Amplitude, Facebook SDK, etc.).</p>
+      <div class="badge-row">
+        <span class="badge">Zero cookies</span>
+        <span class="badge">Zero trackers</span>
+        <span class="badge">Zero ads</span>
+        <span class="badge">Zero third-party SDKs</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📋</span>Data Sharing</h2>
+      <p>We do not sell your data. We do not share your data. We have no access to any of your data, because it never leaves your device.</p>
+      <p>If you choose to export your measurements (for example via the iOS share function), you are solely responsible for the destination of that data.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">⚖️</span>Your Rights (GDPR)</h2>
+      <p>Since we collect no personal data, your rights of access, rectification, and erasure under the GDPR are exercised directly on your device: delete the app to erase all data.</p>
+      <p>For any question, contact us at <strong>phantier.app@gmail.com</strong>.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📅</span>Updates to this Policy</h2>
+      <p>Any changes to this policy will be reflected in the app. The date of last update appears at the bottom of this page.</p>
+      <p><strong>Last updated:</strong> March 2026</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>pHantier &nbsp;·&nbsp; <a href="mailto:phantier.app@gmail.com">phantier.app@gmail.com</a></p>
+  <p style="margin-top:6px;">
+    <a href="privacy-policy.html">Confidentialite</a> &nbsp;·&nbsp;
+    <a href="terms-of-use.html">Conditions d'utilisation</a> &nbsp;·&nbsp;
+    <a href="support.html">Support</a>
+  </p>
+  <p style="margin-top:10px;">Derniere mise a jour / Last updated: Mars 2026</p>
+</footer>
+
+<script>
+  function setLang(lang, el) {
+    document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.lang-toggle a').forEach(a => a.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('active');
+    el.classList.add('active');
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — pHantier</title>
+  <style>
+    :root {
+      --blue: #1565C0;
+      --blue-light: #1976D2;
+      --blue-pale: #E3F2FD;
+      --blue-mid: #1E88E5;
+      --text: #1A1A2E;
+      --muted: #546E7A;
+      --border: #BBDEFB;
+      --bg: #F8FAFF;
+      --white: #FFFFFF;
+      --green: #2E7D32;
+      --green-bg: #E8F5E9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0D47A1 0%, #1976D2 100%);
+      color: var(--white);
+      padding: 56px 24px 48px;
+      text-align: center;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      background: var(--white);
+      border-radius: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    header .subtitle {
+      font-size: 16px;
+      opacity: 0.88;
+      font-weight: 400;
+      margin-bottom: 28px;
+    }
+
+    .contact-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      padding: 12px 24px;
+      text-decoration: none;
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.2s;
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-hero:hover {
+      background: rgba(255,255,255,0.25);
+      transform: translateY(-1px);
+    }
+
+    .lang-toggle {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 20px 24px 0;
+    }
+
+    .lang-toggle a {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      color: var(--blue);
+      background: var(--white);
+      transition: all 0.2s;
+    }
+
+    .lang-toggle a.active,
+    .lang-toggle a:hover {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .section {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section h2 .icon {
+      font-size: 22px;
+    }
+
+    /* FAQ accordion */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 16px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: color 0.2s;
+    }
+
+    .faq-question:hover {
+      color: var(--blue);
+    }
+
+    .faq-arrow {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue-pale);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+      transition: transform 0.25s;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 400px;
+    }
+
+    .faq-answer-inner {
+      padding-bottom: 16px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .faq-answer-inner strong {
+      color: var(--text);
+    }
+
+    /* Contact card */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--blue-pale);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .contact-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .contact-info h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .contact-info p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .contact-info a {
+      display: inline-block;
+      color: var(--white);
+      background: var(--blue);
+      text-decoration: none;
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .contact-info a:hover {
+      background: var(--blue-mid);
+    }
+
+    /* Response time badge */
+    .response-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-bg);
+      color: var(--green);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* Version info */
+    .version-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .version-row:last-child {
+      border-bottom: none;
+    }
+
+    .version-row span:first-child {
+      color: var(--muted);
+    }
+
+    .version-row span:last-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lang-section {
+      display: none;
+    }
+
+    .lang-section.active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 26px;
+      }
+
+      .section {
+        padding: 20px 16px;
+      }
+
+      .contact-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+      <rect x="8" y="12" width="48" height="40" rx="7" fill="#1565C0"/>
+      <text x="32" y="39" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="24" font-weight="800" fill="white">pH</text>
+    </svg>
+  </div>
+  <h1>Support pHantier</h1>
+  <p class="subtitle">Nous sommes la pour vous aider &nbsp;·&nbsp; We're here to help</p>
+  <a href="mailto:phantier.app@gmail.com" class="contact-hero">
+    ✉ phantier.app@gmail.com
+  </a>
+</header>
+
+<div class="lang-toggle">
+  <a href="#" class="active" onclick="setLang('fr', this); return false;">Francais</a>
+  <a href="#" onclick="setLang('en', this); return false;">English</a>
+</div>
+
+<div class="container">
+
+  <!-- FRENCH -->
+  <div id="lang-fr" class="lang-section active">
+
+    <div class="section">
+      <h2><span class="icon">📧</span>Nous contacter</h2>
+      <div class="contact-card">
+        <div class="contact-icon">✉</div>
+        <div class="contact-info">
+          <h3>Support par email</h3>
+          <p>Pour toute question, bug ou suggestion concernant pHantier.</p>
+          <a href="mailto:phantier.app@gmail.com">phantier.app@gmail.com</a>
+        </div>
+      </div>
+      <div class="response-badge">
+        ✓ &nbsp;Reponse sous 48h en general
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">❓</span>Questions frequentes</h2>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Comment obtenir une mesure precise ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Pour une meilleure precision : <strong>placez la bandelette sur une surface blanche</strong> sous un eclairage naturel ou neutre, evitez les reflets et ombres, et prenez la photo dans les 30 secondes apres avoir trempe la bandelette. Tenez le telephone droit au-dessus de la bandelette, a environ 15-20 cm.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Quels types de bandelettes sont compatibles ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            pHantier est concu pour les <strong>bandelettes de test pH universelles standard</strong> disponibles dans le commerce (plage pH 0-14). Les bandelettes colorimétriques a echelle de couleur graduee du blanc au rouge-bordeaux fonctionnent le mieux. Les bandelettes trop specifiques ou de couleur inhabituelle peuvent donner des resultats moins precis.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Mes donnees sont-elles sauvegardees si je change d'iPhone ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Les donnees sont stockees localement sur votre appareil. Si vous effectuez une <strong>sauvegarde iCloud ou iTunes</strong> avant de changer d'iPhone, vos mesures seront restaurees automatiquement avec l'application. Sans sauvegarde, les donnees ne sont pas recuperables.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          L'application necessite-t-elle une connexion internet ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <strong>Non.</strong> pHantier fonctionne entierement hors ligne. Aucune connexion internet n'est requise pour prendre des mesures, consulter l'historique ou exporter vos donnees. C'est un avantage important pour une utilisation sur des chantiers sans reseau.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Puis-je utiliser les mesures pour un rapport officiel ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Les mesures fournies par pHantier sont <strong>indicatives uniquement</strong> et ne peuvent pas etre utilisees comme preuves de conformite reglementaire officielle. Pour des rapports officiels (OEaux, controles STEP, etc.), utilisez des appareils certifies ou faites appel a un laboratoire agree.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Comment supprimer toutes mes donnees ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Supprimez simplement l'application de votre iPhone. Toutes les donnees stockees localement (mesures, photos, historique) sont effacees definitivement.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          L'application est-elle disponible sur Android ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Actuellement, pHantier est disponible uniquement sur <strong>iOS (iPhone)</strong>. Une version Android n'est pas prevue pour le moment. Contactez-nous si cette fonctionnalite vous interesse.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Les resultats sont differents selon la lumiere — est-ce normal ?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Oui, c'est inherent a la technologie de mesure par analyse d'image. L'eclairage influence la perception des couleurs par la camera. Pour des resultats coherents, <strong>utilisez toujours le meme type d'eclairage</strong> (de preference lumiere naturelle diffuse) et la meme surface de fond blanc.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📱</span>Informations version</h2>
+      <div class="version-row">
+        <span>Application</span>
+        <span>pHantier</span>
+      </div>
+      <div class="version-row">
+        <span>Version</span>
+        <span>1.0.0</span>
+      </div>
+      <div class="version-row">
+        <span>Plateforme</span>
+        <span>iOS (iPhone)</span>
+      </div>
+      <div class="version-row">
+        <span>Bundle ID</span>
+        <span>com.meryambensalem.phantier</span>
+      </div>
+      <div class="version-row">
+        <span>Langue</span>
+        <span>Francais, English</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📄</span>Liens utiles</h2>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a href="privacy-policy.html" style="display:flex; align-items:center; gap:10px; padding:14px 18px; background:var(--blue-pale); border-radius:12px; text-decoration:none; color:var(--blue); font-weight:600; font-size:15px;">
+          🔒 &nbsp;Politique de confidentialite
+        </a>
+        <a href="terms-of-use.html" style="display:flex; align-items:center; gap:10px; padding:14px 18px; background:var(--blue-pale); border-radius:12px; text-decoration:none; color:var(--blue); font-weight:600; font-size:15px;">
+          📋 &nbsp;Conditions d'utilisation
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="lang-en" class="lang-section">
+
+    <div class="section">
+      <h2><span class="icon">📧</span>Contact Us</h2>
+      <div class="contact-card">
+        <div class="contact-icon">✉</div>
+        <div class="contact-info">
+          <h3>Email Support</h3>
+          <p>For any question, bug report, or suggestion about pHantier.</p>
+          <a href="mailto:phantier.app@gmail.com">phantier.app@gmail.com</a>
+        </div>
+      </div>
+      <div class="response-badge">
+        ✓ &nbsp;Response within 48 hours typically
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">❓</span>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I get an accurate measurement?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            For best accuracy: <strong>place the strip on a white surface</strong> under natural or neutral lighting, avoid glare and shadows, and take the photo within 30 seconds of dipping the strip. Hold the phone directly above the strip at about 15-20 cm.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What types of test strips are compatible?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            pHantier is designed for <strong>standard universal pH test strips</strong> available commercially (pH range 0-14). Colorimetric strips with a graduated color scale from white to dark red work best. Highly specialized strips or those with unusual color scales may give less accurate results.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is my data saved when I switch iPhones?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Data is stored locally on your device. If you perform an <strong>iCloud or iTunes backup</strong> before switching iPhones, your measurements will be restored automatically with the app. Without a backup, data cannot be recovered.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Does the app require an internet connection?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <strong>No.</strong> pHantier works entirely offline. No internet connection is required to take measurements, view history, or export data. This is an important advantage for use on construction sites without network coverage.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I use measurements in an official report?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Measurements from pHantier are <strong>indicative only</strong> and cannot be used as official regulatory compliance evidence. For official reports (OEaux, WWTP inspections, etc.), use certified instruments or engage an accredited laboratory.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I delete all my data?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Simply delete the app from your iPhone. All locally stored data (measurements, photos, history) is permanently erased.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is the app available on Android?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Currently pHantier is available on <strong>iOS (iPhone) only</strong>. An Android version is not planned at this time. Contact us if this feature interests you.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Results vary with lighting — is that normal?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            Yes, this is inherent to image analysis measurement technology. Lighting influences how the camera perceives colors. For consistent results, <strong>always use the same type of lighting</strong> (preferably diffuse natural light) and the same white background surface.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📱</span>Version Information</h2>
+      <div class="version-row">
+        <span>App</span>
+        <span>pHantier</span>
+      </div>
+      <div class="version-row">
+        <span>Version</span>
+        <span>1.0.0</span>
+      </div>
+      <div class="version-row">
+        <span>Platform</span>
+        <span>iOS (iPhone)</span>
+      </div>
+      <div class="version-row">
+        <span>Bundle ID</span>
+        <span>com.meryambensalem.phantier</span>
+      </div>
+      <div class="version-row">
+        <span>Language</span>
+        <span>French, English</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="icon">📄</span>Useful Links</h2>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a href="privacy-policy.html" style="display:flex; align-items:center; gap:10px; padding:14px 18px; background:var(--blue-pale); border-radius:12px; text-decoration:none; color:var(--blue); font-weight:600; font-size:15px;">
+          🔒 &nbsp;Privacy Policy
+        </a>
+        <a href="terms-of-use.html" style="display:flex; align-items:center; gap:10px; padding:14px 18px; background:var(--blue-pale); border-radius:12px; text-decoration:none; color:var(--blue); font-weight:600; font-size:15px;">
+          📋 &nbsp;Terms of Use
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>pHantier &nbsp;·&nbsp; <a href="mailto:phantier.app@gmail.com">phantier.app@gmail.com</a></p>
+  <p style="margin-top:6px;">
+    <a href="privacy-policy.html">Confidentialite</a> &nbsp;·&nbsp;
+    <a href="terms-of-use.html">Conditions d'utilisation</a> &nbsp;·&nbsp;
+    <a href="support.html">Support</a>
+  </p>
+  <p style="margin-top:10px;">Derniere mise a jour / Last updated: Mars 2026</p>
+</footer>
+
+<script>
+  function setLang(lang, el) {
+    document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.lang-toggle a').forEach(a => a.classList.remove('active'));
+    document.getElementById('lang-' + lang).classList.add('active');
+    el.classList.add('active');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    // Close all open items in the same section
+    btn.closest('.section').querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) {
+      item.classList.add('open');
+    }
+  }
+</script>
+
+</body>
+</html>
